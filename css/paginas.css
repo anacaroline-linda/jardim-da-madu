@@ -190,21 +190,10 @@
     gap: clamp(1.25rem, 4.5vh, 2.75rem);
   }
 
-  .abertura__titulo-linha {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: center;
-    column-gap: 0;
-    row-gap: .25rem;
-  }
-
-  .abertura__titulo {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
+  /* No celular os ramos não cabem ao lado do nome: o enfeite logo abaixo
+     do título e os ramos dos cantos da moldura já fazem a decoração */
   .abertura__titulo-linha .ramo {
-    width: clamp(96px, 32vw, 140px);
+    display: none;
   }
 
   .cena {
@@ -632,6 +621,10 @@
   font-size: .93rem;
 }
 
+.flor .seta {
+  margin-top: .15rem;
+}
+
 /* IV — Noite e manhã */
 .momentos {
   display: grid;
@@ -825,17 +818,22 @@
     margin-top: 0;
   }
 
+  /* ...e as setinhas também, na mesma altura em cada par */
+  .flor {
+    height: 100%;
+  }
+
+  .flor .seta {
+    margin-top: auto;
+  }
+
   .momentos {
     grid-template-columns: 1fr;
   }
 
   .momento {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto 1fr auto;
     min-height: 0;
-  }
-
-  .momento .seta {
-    display: none;
   }
 }
 

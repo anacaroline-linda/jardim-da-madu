@@ -57,7 +57,7 @@
           '<span class="flor__moldura"><img src="' + J.ilustracao(cat.id) + '" alt=""></span>' +
           '<span class="item__titulo">' + e(cat.titulo) + '</span>' +
           '<span class="item__descricao">' + e(cat.descricao) + '</span>' +
-          '</a></li>';
+          seta + '</a></li>';
       }).join('') + '</ol>';
     },
 
