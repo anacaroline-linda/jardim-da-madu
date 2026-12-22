@@ -226,3 +226,10 @@ a:focus-visible > .seta {
   border: 1px dashed var(--cor-dourado);
   border-radius: 4px;
 }
+
+/* Enquanto a passagem ou a lista ainda carrega, o rodapé espera escondido
+   (senão ele "pula" para o alto da página por uma fração de segundo) */
+main:empty + .rodape,
+main:has(.passagens:empty) + .rodape {
+  visibility: hidden;
+}
