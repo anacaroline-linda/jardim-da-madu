@@ -1,0 +1,245 @@
+/* ==========================================================
+   JARDIM DA MADU — ANIMAÇÕES
+   Tudo aqui só vale quando o js/animacoes.js marca a página
+   com a classe "anima". Sem JavaScript, ou para quem pediu
+   "reduzir movimento", o site aparece completo e parado.
+
+   Os movimentos usam as propriedades translate, scale e rotate
+   (e não transform), para não desfazer os espelhamentos dos
+   ornamentos que já existem no design.
+   ========================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- 1. Revelação suave dos elementos ---------- */
+
+  /* Escondido até entrar na tela (o JavaScript adiciona "visivel") */
+  .anima .revelar { opacity: 0; }
+  .anima .revelar.sem-animacao { opacity: 1; animation: none; }
+
+  .anima .revelar.visivel {
+    animation-duration: var(--duracao, .9s);
+    animation-delay: var(--atraso, 0ms);
+    animation-timing-function: cubic-bezier(.22, .61, .36, 1);
+    animation-fill-mode: both;
+  }
+  .anima .revelar.visivel[data-anim="subir"]     { animation-name: subir; }
+  .anima .revelar.visivel[data-anim="surgir"]    { animation-name: surgir; }
+  .anima .revelar.visivel[data-anim="florescer"] { animation-name: florescer; --duracao: 1.2s; }
+  .anima .revelar.visivel[data-anim="crescer"]   { animation-name: crescer, cintilar; animation-duration: 1s, 1.8s; animation-delay: var(--atraso), calc(var(--atraso) + .8s); }
+  .anima .revelar.visivel[data-anim="ramo"]      { animation-name: ramo-crescer; --duracao: 1.5s; }
+  .anima .revelar.visivel[data-anim="chegar"]    { animation-name: chegar; --duracao: 1.1s; }
+  .anima .revelar.visivel[data-anim="texto"]     { animation-name: texto-revelar; --duracao: 1.4s; animation-timing-function: ease-out; }
+  .anima .revelar.visivel[data-anim="referencia"]{ animation-name: referencia; --duracao: 1.1s; }
+
+  @keyframes subir { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes florescer {
+    from { opacity: 0; scale: .82; rotate: -7deg; }
+    65%  { opacity: 1; }
+    to   { opacity: 1; scale: 1; rotate: 0deg; }
+  }
+  @keyframes crescer { from { opacity: 0; scale: .15 1; } to { opacity: 1; scale: 1 1; } }
+  @keyframes cintilar {
+    0%, 100% { filter: none; }
+    45% { filter: drop-shadow(0 0 5px rgba(214, 186, 122, .9)) brightness(1.08); }
+  }
+  /* O ramo "cresce" a partir do lado do caule */
+  @keyframes ramo-crescer {
+    from { opacity: 0; clip-path: inset(0 100% 0 0); }
+    15%  { opacity: 1; }
+    to   { opacity: 1; clip-path: inset(0 0 0 0); }
+  }
+  @keyframes chegar {
+    0%   { opacity: 0; translate: 0 16px; }
+    60%  { opacity: 1; translate: 0 -3px; }
+    100% { opacity: 1; translate: 0 0; }
+  }
+  @keyframes texto-revelar {
+    from { opacity: 0; translate: 0 8px; filter: blur(5px); }
+    to   { opacity: 1; translate: 0 0; filter: blur(0); }
+  }
+  @keyframes referencia {
+    from { opacity: 0; translate: 0 10px; filter: blur(2px); }
+    to   { opacity: 1; translate: 0 0; filter: blur(0); }
+  }
+
+
+  /* ---------- 2. Abertura: brisa e brilho ---------- */
+
+  /* Depois de aparecerem, ramos e cantos balançam bem devagar */
+  .anima .abertura .ramo.revelar.visivel {
+    animation: ramo-crescer 1.5s cubic-bezier(.22, .61, .36, 1) var(--atraso) both,
+               brisa 7s ease-in-out calc(var(--atraso) + 1.5s) infinite;
+  }
+  .anima .abertura .canto.revelar.visivel {
+    animation: florescer 1.2s cubic-bezier(.22, .61, .36, 1) var(--atraso) both,
+               brisa-canto 9s ease-in-out calc(var(--atraso) + 1.2s) infinite;
+  }
+  .anima .abertura .divisor.revelar.visivel {
+    animation: crescer 1s cubic-bezier(.22, .61, .36, 1) var(--atraso) both,
+               cintilar 2.4s ease-in-out calc(var(--atraso) + 2s) infinite;
+    animation-duration: 1s, 9s;
+  }
+  @keyframes brisa { 0%, 100% { rotate: 0deg; } 30% { rotate: 1.4deg; } 65% { rotate: -1deg; } }
+  @keyframes brisa-canto { 0%, 100% { rotate: 0deg; } 40% { rotate: -1.6deg; } 75% { rotate: 1deg; } }
+
+  /* ENTRAR: um reflexo dourado passa de vez em quando pela placa */
+  .anima .portao__placa { overflow: hidden; }
+  .anima .portao__placa::after {
+    content: "";
+    position: absolute;
+    inset: -20% auto -20% 0;
+    width: 40%;
+    background: linear-gradient(100deg, transparent 0%, rgba(232, 214, 168, .0) 20%, rgba(232, 214, 168, .38) 50%, rgba(232, 214, 168, 0) 80%, transparent 100%);
+    translate: -120% 0;
+    animation: reflexo 7s ease-in-out 3.2s infinite;
+    pointer-events: none;
+  }
+  @keyframes reflexo { 0%, 72% { translate: -120% 0; } 100% { translate: 340% 0; } }
+
+  .anima .portao__placa.revelar.visivel {
+    animation: placa .9s cubic-bezier(.22, .61, .36, 1) var(--atraso) both;
+  }
+  @keyframes placa { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+
+
+  /* ---------- 3. Atravessando o portão ---------- */
+
+  .portal__camada {
+    position: absolute;
+    pointer-events: none;
+  }
+  /* Luz que existe do outro lado do portão (formato do arco) */
+  .portal__luz {
+    background: radial-gradient(ellipse at 50% 62%, #FFFDF6 0%, #FBF1D8 38%, #F1DFAF 70%, #E6D3A2 100%);
+    clip-path: polygon(23.5% 98%, 23.5% 35.5%, 24.4% 28.6%, 27% 22.2%, 31.2% 16.8%, 36.6% 12.6%, 43% 9.9%, 50% 9%, 57% 9.9%, 63.4% 12.6%, 68.8% 16.8%, 73% 22.2%, 75.6% 28.6%, 76.8% 35.5%, 76.8% 98%);
+    opacity: 0;
+  }
+  /* As duas folhas do portão (cópias da imagem recortadas) */
+  .portal__folha img { display: block; width: 100%; height: 100%; }
+  .portal__folha--esq {
+    clip-path: polygon(25% 97.5%, 25% 35.5%, 25.85% 29.03%, 28.35% 23%, 32.33% 17.83%, 37.5% 13.85%, 43.53% 11.35%, 50% 10.5%, 50% 97.5%);
+    transform-origin: 25% 50%;
+  }
+  .portal__folha--dir {
+    clip-path: polygon(75% 97.5%, 75% 35.5%, 74.15% 29.03%, 71.65% 23%, 67.67% 17.83%, 62.5% 13.85%, 56.47% 11.35%, 50% 10.5%, 50% 97.5%);
+    transform-origin: 75% 50%;
+  }
+
+  .atravessando .portal__luz { animation: luz-acender .7s ease-out .12s forwards; }
+  .atravessando .portal__folha--esq { animation: folha-esq 1.25s cubic-bezier(.5, 0, .25, 1) .25s forwards; }
+  .atravessando .portal__folha--dir { animation: folha-dir 1.25s cubic-bezier(.5, 0, .25, 1) .25s forwards; }
+  @keyframes luz-acender { to { opacity: 1; } }
+  @keyframes folha-esq { to { transform: perspective(700px) rotateY(78deg); filter: brightness(1.12); } }
+  @keyframes folha-dir { to { transform: perspective(700px) rotateY(-78deg); filter: brightness(1.12); } }
+
+  /* A placa ENTRAR se acende e some quando o portão abre */
+  .anima.atravessando .portao__placa.revelar.visivel,
+  .anima.atravessando .portao__placa {
+    animation: placa-sair .7s ease-in forwards;
+  }
+  @keyframes placa-sair {
+    0%   { opacity: 1; box-shadow: inset 0 0 0 4px var(--cor-verde-profundo), inset 0 0 0 5px var(--cor-dourado), 0 0 0 rgba(214, 186, 122, 0); }
+    35%  { opacity: 1; box-shadow: inset 0 0 0 4px var(--cor-verde-profundo), inset 0 0 0 5px #E3CB92, 0 0 22px rgba(214, 186, 122, .7); }
+    100% { opacity: 0; scale: .96; }
+  }
+
+  /* Uma rajada de brisa atravessa o jardim */
+  .anima.atravessando .abertura .ramo.revelar.visivel { animation: rajada 1.4s ease-in-out forwards; opacity: 1; }
+  .anima.atravessando .cena__relva.revelar.visivel { opacity: 1; transform-origin: 50% 100%; animation: relva-vento 1.6s ease-in-out forwards; }
+  @keyframes rajada { 0% { rotate: 0deg; } 25% { rotate: 4deg; } 55% { rotate: -2.5deg; } 80% { rotate: 1.2deg; } 100% { rotate: 0deg; } }
+  @keyframes relva-vento { 0%, 100% { transform: skewX(0); } 30% { transform: skewX(-5deg); } 60% { transform: skewX(2deg); } }
+
+  /* Aproximação: a visitante atravessa a entrada */
+  .atravessando .cena {
+    transform-origin: var(--portal-ox, 50%) var(--portal-oy, 60%);
+    animation: aproximar 1.5s cubic-bezier(.6, 0, .3, 1) .75s forwards;
+  }
+  @keyframes aproximar { to { scale: 3.4; } }
+  .anima.atravessando .cena__ovelha--preta.revelar.visivel { animation: afastar-esq 1.3s ease-in .8s forwards; opacity: 1; }
+  .anima.atravessando .cena__ovelha--branca.revelar.visivel { animation: afastar-dir 1.3s ease-in .8s forwards; opacity: 1; }
+  @keyframes afastar-esq { to { translate: -70px 10px; opacity: 0; } }
+  @keyframes afastar-dir { to { translate: 70px 10px; opacity: 0; } }
+
+  .anima.atravessando .abertura__cabecalho,
+  .anima.atravessando .assinatura.revelar.visivel { animation: sair-suave 1s ease-in .7s forwards; }
+  .atravessando .abertura__cabecalho { --sentido: -18px; }
+  .atravessando .assinatura { --sentido: 18px; }
+  @keyframes sair-suave { to { opacity: 0; translate: 0 var(--sentido); scale: 1.04; filter: blur(2px); } }
+  .anima.atravessando .abertura .canto.revelar.visivel { opacity: 1; animation: rajada 1.4s ease-in-out forwards, sair-canto .9s ease-in .9s forwards; }
+  @keyframes sair-canto { to { opacity: 0; scale: 1.25; } }
+
+  /* Raios de sol dourados atravessando as folhas */
+  .portal-raios {
+    position: fixed;
+    left: var(--portal-px, 50vw);
+    top: var(--portal-py, 55vh);
+    width: 260vmax;
+    height: 260vmax;
+    translate: -50% -50%;
+    background: repeating-conic-gradient(from 0deg, rgba(240, 214, 150, 0) 0deg, rgba(240, 214, 150, .32) 3deg, rgba(240, 214, 150, 0) 7deg, rgba(240, 214, 150, 0) 19deg);
+    -webkit-mask-image: radial-gradient(circle, transparent 0%, #000 6%, rgba(0, 0, 0, .55) 22%, transparent 42%);
+            mask-image: radial-gradient(circle, transparent 0%, #000 6%, rgba(0, 0, 0, .55) 22%, transparent 42%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+    animation: raios 2.3s ease-out .45s forwards;
+  }
+  @keyframes raios {
+    0%   { opacity: 0; rotate: 0deg; }
+    45%  { opacity: .85; }
+    100% { opacity: .55; rotate: 14deg; }
+  }
+
+  /* Véu de luz que conduz ao jardim */
+  .portal-veu {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--portal-px, 50vw) var(--portal-py, 55vh), #FFFDF6 0%, #FBF3DE 22%, #F7F3E9 60%);
+    clip-path: circle(0 at var(--portal-px, 50vw) var(--portal-py, 55vh));
+    animation: veu-abrir .75s cubic-bezier(.5, 0, .3, 1) 1.6s forwards;
+  }
+  @keyframes veu-abrir { to { clip-path: circle(150vmax at var(--portal-px, 50vw) var(--portal-py, 55vh)); } }
+
+
+  /* ---------- 4. Chegada ao jardim depois do portão ---------- */
+
+  /* A luz do portão se dissolve e o jardim aparece com as suas cores */
+  .chegada-portal::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 30%, #FFFDF6 0%, #FBF3DE 30%, #F7F3E9 70%);
+    animation: veu-dissolver 1.6s ease-out .1s forwards;
+  }
+  @keyframes veu-dissolver { to { opacity: 0; visibility: hidden; } }
+  .chegada-portal body { overflow-x: clip; }
+  .chegada-portal .boas-vindas,
+  .chegada-portal .topo {
+    animation: cores-florescer 2.2s ease-out both;
+  }
+  @keyframes cores-florescer {
+    from { filter: saturate(.25) brightness(1.08); scale: 1.03; }
+    to   { filter: none; scale: 1; }
+  }
+
+
+  /* ---------- 5. Destaques delicados nas categorias ---------- */
+
+  .anima .indice__item:hover .indice__icone img,
+  .anima .indice__item:focus-visible .indice__icone img,
+  .anima .arco:hover .arco__imagem,
+  .anima .arco:focus-visible .arco__imagem,
+  .anima .flor:hover .flor__moldura img,
+  .anima .flor:focus-visible .flor__moldura img,
+  .anima .momento:hover .momento__imagem img,
+  .anima .momento:focus-visible .momento__imagem img {
+    animation: balancar 2.6s ease-in-out infinite;
+  }
+  @keyframes balancar { 0%, 100% { rotate: 0deg; } 30% { rotate: 4deg; } 70% { rotate: -3deg; } }
+}

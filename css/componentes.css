@@ -1,0 +1,222 @@
+/* ==========================================================
+   JARDIM DA MADU — COMPONENTES
+   Peças que se repetem nas páginas internas:
+   topo, botão de voltar, medalhão, rodapé com as ovelhinhas.
+   ========================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(.75rem, 2vw, 1.25rem) clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--dourado-leve);
+}
+
+.topo__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(.5rem, 1.5vw, 1rem);
+  min-height: var(--toque-minimo);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 500;
+  color: var(--cor-verde-profundo);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topo__marca em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cor-dourado);
+}
+
+.topo__marca img {
+  width: clamp(44px, 6vw, 76px);
+}
+
+.topo__voltar {
+  position: absolute;
+  left: clamp(.75rem, 3vw, 2.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ---------- Botão de voltar ---------- */
+.botao-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: var(--toque-minimo);
+  padding: .55rem 1.2rem .55rem .95rem;
+  font-family: var(--fonte-interface);
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--cor-verde-profundo);
+  text-decoration: none;
+  background: rgba(247, 243, 233, .8);
+  border: 1px solid var(--dourado-suave);
+  border-radius: 999px;
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.botao-voltar:hover {
+  background: var(--cor-creme);
+  border-color: var(--cor-dourado);
+}
+
+.botao-voltar svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ---------- Medalhão dos capítulos ---------- */
+.medalhao {
+  position: relative;
+  width: var(--medalhao-tamanho, 128px);
+}
+
+.medalhao img {
+  width: 100%;
+}
+
+.medalhao__numero {
+  position: absolute;
+  left: 50%;
+  top: var(--numero-y, 50%);
+  transform: translate(-50%, -50%);
+  font-family: var(--fonte-titulo);
+  font-size: calc(var(--medalhao-tamanho, 128px) * .22);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--cor-verde-profundo);
+}
+
+.medalhao--caminhando-com-deus { --numero-y: 62%; }
+
+/* ---------- Seta discreta dos itens ---------- */
+.seta {
+  font-family: var(--fonte-titulo);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--cor-dourado);
+  transition: transform var(--transicao);
+}
+
+a:hover > .seta,
+a:focus-visible > .seta {
+  transform: translateX(4px);
+}
+
+/* ---------- Rodapé com as ovelhinhas ---------- */
+.rodape {
+  max-width: 720px;
+  margin: clamp(4rem, 9vw, 7rem) auto 0;
+  padding: 0 clamp(1rem, 4vw, 2rem) clamp(2rem, 5vw, 3rem);
+}
+
+.rodape__cena {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 10px;
+}
+
+.rodape__cena .botao-voltar {
+  position: relative;
+  z-index: 1;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.rodape__ovelha {
+  position: relative;
+  width: clamp(76px, 12vw, 128px);
+}
+
+/* Aviso de direitos da NVI: bem pequeno e discreto */
+.rodape__direitos {
+  max-width: 52ch;
+  margin: 1.25rem auto 0;
+  font-family: var(--fonte-interface);
+  font-size: .6875rem;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--cor-marrom);
+  opacity: .7;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  .topo--com-voltar {
+    justify-content: space-between;
+    gap: .75rem;
+  }
+
+  .topo--com-voltar .topo__voltar {
+    position: static;
+    transform: none;
+  }
+
+  .topo--com-voltar .topo__marca {
+    font-size: 1.3rem;
+  }
+
+  .topo--com-voltar .topo__marca img {
+    display: none;
+  }
+
+  .rodape__cena .botao-voltar {
+    font-size: .9rem;
+    padding-inline: .8rem 1rem;
+    white-space: nowrap;
+  }
+
+  .rodape__cena {
+    gap: .25rem;
+  }
+
+  .rodape__ovelha {
+    width: 64px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topo--com-voltar .topo__voltar {
+    font-size: .88rem;
+    padding-inline: .7rem .9rem;
+  }
+
+  .rodape__ovelha {
+    width: 50px;
+  }
+
+  .rodape__cena .botao-voltar {
+    padding-inline: .7rem .85rem;
+  }
+}
+
+/* ---------- Aviso do modo de demonstração ---------- */
+.aviso-exemplo {
+  margin-bottom: 1rem;
+  padding: .6rem 1rem;
+  font-family: var(--fonte-interface);
+  font-size: .9rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-align: center;
+  color: var(--cor-marrom);
+  background: repeating-linear-gradient(-45deg, rgba(179, 154, 104, .14) 0 10px, rgba(179, 154, 104, .06) 10px 20px);
+  border: 1px dashed var(--cor-dourado);
+  border-radius: 4px;
+}

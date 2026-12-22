@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jardim da Madu</title>
+  <meta name="theme-color" content="#F7F3E9">
+  <link rel="icon" href="assets/ilustracoes/favicon.svg" type="image/svg+xml">
+
+  <!-- Fontes (guardadas no próprio projeto, na pasta fontes/) -->
+  <link rel="stylesheet" href="css/fontes.css">
+
+  <!-- Estilos do site -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/ornamentos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+
+  <!-- Animações (desligadas para quem pede "reduzir movimento") -->
+  <link rel="stylesheet" href="css/animacoes.css">
+  <script src="js/animacoes.js"></script>
+</head>
+<body>
+  <header class="topo" id="topo">
+    <a class="topo__marca" href="jardim.html">
+      <img class="ramo--espelhado" src="assets/ilustracoes/ramo-oliveira.svg" alt="">
+      <span>Jardim <em>da</em> Madu</span>
+      <img src="assets/ilustracoes/ramo-oliveira.svg" alt="">
+    </a>
+  </header>
+
+  <main class="jardim">
+    <section class="boas-vindas moldura" aria-labelledby="titulo-jardim">
+      <img class="canto canto--sup-esq" src="assets/ilustracoes/canto.svg" alt="">
+      <img class="canto canto--sup-dir" src="assets/ilustracoes/canto.svg" alt="">
+      <img class="canto canto--inf-esq" src="assets/ilustracoes/canto.svg" alt="">
+      <img class="canto canto--inf-dir" src="assets/ilustracoes/canto.svg" alt="">
+
+      <h1 class="visualmente-oculto" id="titulo-jardim">Jardim da Madu</h1>
+
+      <div class="boas-vindas__cena">
+        <img class="cena__relva" src="assets/ilustracoes/relva.svg" alt="">
+        <img class="boas-vindas__ovelha" src="assets/ilustracoes/ovelhinha-preta.svg" alt="Ovelhinha preta">
+        <img class="boas-vindas__ovelha" src="assets/ilustracoes/ovelhinha-branca.svg" alt="Ovelhinha branca">
+      </div>
+
+      <blockquote class="epigrafe">
+        <p>O Senhor é o meu pastor; nada me faltará.</p>
+        <cite>Salmos 23:1</cite>
+      </blockquote>
+
+      <nav class="sumario" id="sumario" aria-labelledby="sumario-titulo">
+        <h2 class="sumario__titulo" id="sumario-titulo">Sumário</h2>
+        <ol class="sumario__lista" id="sumario-lista"></ol>
+      </nav>
+    </section>
+
+    <div id="capitulos"></div>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__cena rodape__cena--simples">
+      <img class="cena__relva" src="assets/ilustracoes/relva.svg" alt="">
+      <a class="botao-voltar" href="#sumario">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Voltar ao sumário
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/dados/categorias.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/jardim.js"></script>
+</body>
+</html>

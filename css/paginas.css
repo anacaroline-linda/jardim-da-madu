@@ -1,0 +1,1387 @@
+/* ==========================================================
+   JARDIM DA MADU — PÁGINAS
+   Ajustes específicos de cada página, separados por seção.
+   ========================================================== */
+
+
+/* ---------- ABERTURA (index.html) ---------- */
+
+.abertura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vh, 2.25rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding:
+    calc(var(--moldura-recuo) + clamp(2.5rem, 7vh, 4.5rem))
+    calc(var(--moldura-recuo) + clamp(1rem, 4vw, 3rem));
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Título com os ramos de oliveira */
+.abertura__cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(.6rem, 1.6vh, 1rem);
+}
+
+.abertura__titulo-linha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.75rem, 2vw, 1.75rem);
+}
+
+.abertura__titulo {
+  font-size: clamp(2.8rem, min(6.6vw, 10vh), 6.25rem);
+  font-weight: 500;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+.abertura__titulo em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cor-dourado);
+}
+
+.abertura__mensagem {
+  font-style: italic;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--cor-marrom);
+}
+
+/* Cena: ovelhinhas, portão e relva */
+.cena {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(100%, 840px);
+  padding-bottom: clamp(10px, 2vw, 20px);
+}
+
+.cena__relva {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.cena__ovelha {
+  position: relative;
+  z-index: 2;
+  width: clamp(96px, 16vw, 214px);
+}
+
+.cena__ovelha--preta {
+  margin-right: clamp(-28px, -2vw, -6px);
+  width: clamp(102px, 17vw, 226px);
+}
+
+.cena__ovelha--branca {
+  margin-left: clamp(-28px, -2vw, -6px);
+}
+
+/* Portão: a área inteira é o link de entrada */
+.portao {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(200px, min(34vw, 42vh), 400px);
+  text-decoration: none;
+  border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px;
+  transition: transform var(--transicao), filter var(--transicao);
+}
+
+.portao__imagem {
+  width: 100%;
+}
+
+.portao__placa {
+  position: absolute;
+  left: 50%;
+  top: 58.25%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 66%;
+  min-height: 56px;
+  padding: .85rem 1.25rem .85rem calc(1.25rem + .34em);
+  font-family: var(--fonte-interface);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: .34em;
+  color: var(--cor-marfim);
+  background: var(--cor-verde-profundo);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 4px var(--cor-verde-profundo),
+    inset 0 0 0 5px var(--cor-dourado),
+    var(--sombra-suave);
+  transition: background-color var(--transicao), box-shadow var(--transicao);
+}
+
+.portao:hover,
+.portao:focus-visible {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 12px 14px rgba(53, 70, 56, .16));
+}
+
+.portao:hover .portao__placa,
+.portao:focus-visible .portao__placa {
+  background: var(--cor-oliva);
+  box-shadow:
+    inset 0 0 0 4px var(--cor-oliva),
+    inset 0 0 0 5px #E3D3AE,
+    var(--sombra-suave);
+}
+
+.portao:focus-visible {
+  outline: 2px solid var(--cor-dourado);
+  outline-offset: 6px;
+}
+
+/* Assinatura */
+.assinatura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.assinatura__saudacao {
+  font-style: italic;
+  font-size: clamp(.9rem, 1.2vw, 1rem);
+}
+
+.assinatura__nome {
+  margin-top: -.1em;
+  font-family: var(--fonte-assinatura);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--cor-verde-profundo);
+}
+
+/* Celular */
+@media (max-width: 640px) {
+  .abertura {
+    gap: clamp(1.25rem, 4.5vh, 2.75rem);
+  }
+
+  .abertura__titulo-linha {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    column-gap: 0;
+    row-gap: .25rem;
+  }
+
+  .abertura__titulo {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .abertura__titulo-linha .ramo {
+    width: clamp(96px, 32vw, 140px);
+  }
+
+  .cena {
+    padding-bottom: 8px;
+  }
+
+  .portao {
+    width: min(58vw, 260px);
+  }
+
+  .portao__placa {
+    min-width: 76%;
+  }
+
+  .cena__ovelha {
+    width: 25vw;
+  }
+
+  .cena__ovelha--preta {
+    width: 26vw;
+    margin-right: -10vw;
+  }
+
+  .cena__ovelha--branca {
+    margin-left: -10vw;
+  }
+}
+
+
+/* ---------- JARDIM PRINCIPAL (jardim.html) ---------- */
+
+.jardim {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 0;
+}
+
+/* Textos comuns dos itens de categoria */
+.item__titulo {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.3rem, 1.9vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--cor-verde-profundo);
+}
+
+.item__descricao {
+  display: block;
+  margin-top: .3rem;
+  font-size: .98rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--cor-marrom);
+}
+
+/* Boas-vindas, epígrafe e sumário */
+.boas-vindas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  padding:
+    calc(var(--moldura-recuo) + clamp(2.25rem, 5vw, 3.75rem))
+    calc(var(--moldura-recuo) + clamp(1rem, 4vw, 3rem))
+    calc(var(--moldura-recuo) + clamp(2rem, 4vw, 3rem));
+  text-align: center;
+  background: rgba(255, 253, 248, .35);
+}
+
+.epigrafe {
+  margin: 0;
+  max-width: 760px;
+}
+
+.epigrafe p {
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.45;
+  color: var(--cor-verde-profundo);
+}
+
+.epigrafe cite {
+  display: block;
+  margin-top: .75rem;
+  font-family: var(--fonte-interface);
+  font-size: .8rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--cor-oliva);
+}
+
+.boas-vindas__cena {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(2rem, 8vw, 6rem);
+  width: min(100%, 520px);
+  padding-bottom: 8px;
+}
+
+.boas-vindas__ovelha {
+  position: relative;
+  width: clamp(86px, 12vw, 132px);
+}
+
+.sumario {
+  width: 100%;
+  max-width: 920px;
+}
+
+.sumario__titulo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-family: var(--fonte-interface);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--cor-oliva);
+}
+
+.sumario__titulo::before,
+.sumario__titulo::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--dourado-leve);
+}
+
+.sumario__lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--dourado-suave);
+  border-bottom: 1px solid var(--dourado-suave);
+}
+
+.sumario__lista li + li {
+  border-left: 1px solid var(--dourado-leve);
+}
+
+.sumario__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  height: 100%;
+  min-height: var(--toque-minimo);
+  padding: 1.1rem .75rem;
+  text-decoration: none;
+  transition: background-color var(--transicao);
+}
+
+.sumario__link:hover {
+  background: rgba(239, 232, 217, .7);
+}
+
+.sumario__numero {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--cor-dourado);
+}
+
+.sumario__nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--cor-verde-profundo);
+}
+
+.sumario__quantidade {
+  font-family: var(--fonte-interface);
+  font-size: .8rem;
+  color: var(--cor-marrom);
+}
+
+/* Capítulos — partes comuns */
+.capitulo {
+  padding-top: clamp(3.5rem, 8vw, 6rem);
+  scroll-margin-top: 1rem;
+}
+
+.capitulo__divisor {
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.capitulo__cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  max-width: 760px;
+  margin: 0 auto clamp(2.25rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.capitulo__rotulo {
+  margin-top: .5rem;
+  font-family: var(--fonte-interface);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--cor-oliva);
+}
+
+.capitulo__titulo {
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+}
+
+.capitulo__descricao {
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+[id^="categoria-"] {
+  scroll-margin: 2rem;
+}
+
+/* I — Índice de livro (cabeçalho à esquerda, lista à direita) */
+.capitulo--indice .capitulo__corpo {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 2.1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.capitulo--indice .capitulo__cabecalho {
+  align-items: flex-start;
+  margin: 0;
+  text-align: left;
+  position: sticky;
+  top: 2rem;
+}
+
+.indice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indice li {
+  border-top: 1px solid var(--dourado-leve);
+}
+
+.indice li:nth-last-child(-n + 2) {
+  border-bottom: 1px solid var(--dourado-leve);
+}
+
+.indice__item {
+  display: grid;
+  grid-template-columns: 68px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  min-height: 104px;
+  padding: 1.1rem .6rem;
+  text-decoration: none;
+  transition: background-color var(--transicao);
+}
+
+.indice__item:hover {
+  background: rgba(239, 232, 217, .6);
+}
+
+.indice__icone {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(239, 232, 217, .6);
+  border: 1px solid var(--dourado-suave);
+  box-shadow: inset 0 0 0 4px var(--cor-marfim), inset 0 0 0 5px var(--dourado-leve);
+}
+
+.indice__icone img {
+  width: 50px;
+}
+
+/* II — Arcos de jardim */
+.arcos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arco {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  height: 100%;
+  padding: clamp(2.25rem, 3.5vw, 3rem) 1.25rem 1.5rem;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 253, 248, .95), rgba(239, 232, 217, .6));
+  border: 1px solid var(--dourado-suave);
+  border-radius: 999px 999px 6px 6px;
+  transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.arco::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--dourado-leve);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.arco:hover {
+  transform: translateY(-4px);
+  border-color: var(--cor-dourado);
+  box-shadow: var(--sombra-suave);
+}
+
+.arco__imagem {
+  width: clamp(78px, 8vw, 104px);
+  margin: .5rem 0 .75rem;
+}
+
+.arco .seta {
+  margin-top: auto;
+  padding-top: .5rem;
+}
+
+/* III — Medalhões de flores prensadas (cabeçalho à direita) */
+.capitulo--medalhoes .capitulo__corpo {
+  display: grid;
+  grid-template-columns: 2fr minmax(260px, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.capitulo--medalhoes .capitulo__cabecalho {
+  order: 2;
+  align-items: flex-end;
+  margin: 0;
+  text-align: right;
+}
+
+.flores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem clamp(1rem, 2vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flores li:nth-child(even) {
+  margin-top: 3.5rem;
+}
+
+.flor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  padding: .75rem .25rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.flor__moldura {
+  display: grid;
+  place-items: center;
+  width: clamp(112px, 11vw, 138px);
+  aspect-ratio: 4 / 5;
+  margin-bottom: .75rem;
+  border-radius: 50%;
+  border: 1px solid var(--cor-dourado);
+  background: radial-gradient(circle at 50% 40%, #FFFDF8, var(--cor-creme));
+  box-shadow: inset 0 0 0 6px var(--cor-marfim), inset 0 0 0 7px var(--dourado-leve);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.flor__moldura img {
+  width: 66%;
+}
+
+.flor:hover .flor__moldura,
+.flor:focus-visible .flor__moldura {
+  transform: translateY(-4px);
+  box-shadow: inset 0 0 0 6px var(--cor-marfim), inset 0 0 0 7px var(--dourado-suave), var(--sombra-suave);
+}
+
+.flor .item__titulo {
+  font-size: clamp(1.2rem, 1.6vw, 1.35rem);
+}
+
+.flor .item__descricao {
+  font-size: .93rem;
+}
+
+/* IV — Noite e manhã */
+.momentos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.momento {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  height: 100%;
+  min-height: 210px;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.momento::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--dourado-suave);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.momento:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-suave);
+}
+
+.momento__imagem {
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 8vw, 108px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.momento__imagem img {
+  width: 92%;
+}
+
+.momento--noite {
+  background:
+    radial-gradient(1.3px 1.3px at 14% 22%, rgba(227, 211, 174, .9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 38% 12%, rgba(227, 211, 174, .7) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 62% 26%, rgba(227, 211, 174, .8) 50%, transparent 52%),
+    radial-gradient(1px 1px at 84% 16%, rgba(227, 211, 174, .7) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 92% 70%, rgba(227, 211, 174, .6) 50%, transparent 52%),
+    radial-gradient(1px 1px at 52% 86%, rgba(227, 211, 174, .5) 50%, transparent 52%),
+    linear-gradient(160deg, #3F5242, #2C3A2F);
+}
+
+.momento--noite::before {
+  border-color: rgba(179, 154, 104, .45);
+}
+
+.momento--noite .momento__imagem {
+  background: radial-gradient(circle, rgba(239, 227, 196, .16), transparent 70%);
+}
+
+.momento--noite .item__titulo {
+  color: var(--cor-marfim);
+}
+
+.momento--noite .item__descricao {
+  color: #E3DCCB;
+}
+
+.momento--dia {
+  background: linear-gradient(180deg, #FCF8EE, #F1E7CF);
+  border: 1px solid var(--dourado-suave);
+}
+
+.momento .item__titulo {
+  font-size: clamp(1.5rem, 2vw, 1.8rem);
+}
+
+/* Tablet */
+@media (max-width: 980px) {
+  .capitulo--indice .capitulo__corpo,
+  .capitulo--medalhoes .capitulo__corpo {
+    grid-template-columns: 1fr;
+  }
+
+  .capitulo--indice .capitulo__cabecalho,
+  .capitulo--medalhoes .capitulo__cabecalho {
+    position: static;
+    order: 0;
+    align-items: center;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .arcos {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .flores {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}
+
+/* Celular */
+@media (max-width: 640px) {
+  .epigrafe cite,
+  .sumario__titulo,
+  .capitulo__rotulo,
+  .vizinha__rotulo {
+    font-size: .875rem;
+  }
+
+  .sumario__quantidade,
+  .trilha {
+    font-size: .9rem;
+  }
+
+  .sumario__lista {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sumario__lista li:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .sumario__lista li:nth-child(n + 3) {
+    border-top: 1px solid var(--dourado-leve);
+  }
+
+  .indice {
+    grid-template-columns: 1fr;
+  }
+
+  .indice li:nth-last-child(2) {
+    border-bottom: 0;
+  }
+
+  .indice__item {
+    grid-template-columns: 60px 1fr auto;
+    gap: .9rem;
+    min-height: 92px;
+    padding-inline: .25rem;
+  }
+
+  .indice__icone {
+    width: 60px;
+    height: 60px;
+  }
+
+  .indice__icone img {
+    width: 44px;
+  }
+
+  .arcos {
+    gap: .85rem;
+  }
+
+  .arco {
+    padding: 2rem .75rem 1.25rem;
+  }
+
+  .arco .item__titulo {
+    font-size: 1.2rem;
+  }
+
+  .arco .item__descricao {
+    font-size: .9rem;
+  }
+
+  .flores {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem .75rem;
+  }
+
+  .momentos {
+    grid-template-columns: 1fr;
+  }
+
+  .momento {
+    grid-template-columns: auto 1fr;
+    min-height: 0;
+  }
+
+  .momento .seta {
+    display: none;
+  }
+}
+
+
+/* ---------- CATEGORIA (categoria.html) ---------- */
+
+.categoria {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 2.5rem) 0;
+}
+
+.trilha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .6rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--fonte-interface);
+  font-size: .9rem;
+  color: var(--cor-oliva);
+}
+
+.trilha a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--cor-oliva);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.trilha a:hover {
+  color: var(--cor-verde-profundo);
+  border-bottom-color: var(--dourado-suave);
+}
+
+.categoria__abertura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  padding:
+    calc(var(--moldura-recuo) + clamp(2rem, 5vw, 3rem))
+    calc(var(--moldura-recuo) + clamp(1rem, 4vw, 3rem));
+  text-align: center;
+  background: rgba(255, 253, 248, .35);
+}
+
+.categoria__moldura-ilustracao {
+  display: grid;
+  place-items: center;
+  width: clamp(130px, 18vw, 170px);
+  aspect-ratio: 4 / 5;
+  margin-bottom: .5rem;
+  border-radius: 50%;
+  border: 1px solid var(--cor-dourado);
+  background: radial-gradient(circle at 50% 40%, #FFFDF8, var(--cor-creme));
+  box-shadow: inset 0 0 0 7px var(--cor-marfim), inset 0 0 0 8px var(--dourado-leve);
+}
+
+.categoria__moldura-ilustracao img {
+  width: 68%;
+}
+
+.categoria__titulo {
+  max-width: 18ch;
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
+}
+
+.categoria__descricao {
+  margin-bottom: .75rem;
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  font-style: italic;
+}
+
+/* Passagens */
+.passagens {
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+}
+
+.passagens__lista {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passagens__lista li {
+  scroll-margin: 2rem;
+}
+
+.passagem {
+  padding: 1.5rem 1.75rem;
+  border-left: 2px solid var(--dourado-suave);
+  background: rgba(255, 253, 248, .45);
+}
+
+.passagem__referencia {
+  font-family: var(--fonte-interface);
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--cor-oliva);
+}
+
+.passagem__texto {
+  margin: .5rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+
+.passagens__vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.passagens__vazio img {
+  width: 140px;
+  opacity: .9;
+}
+
+/* Categoria anterior / próxima */
+.vizinhas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--dourado-leve);
+  border-bottom: 1px solid var(--dourado-leve);
+}
+
+.vizinha {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .2rem;
+  min-height: 84px;
+  padding: 1rem .75rem;
+  text-decoration: none;
+  transition: background-color var(--transicao);
+}
+
+.vizinha:hover {
+  background: rgba(239, 232, 217, .6);
+}
+
+.vizinha--proxima {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.vizinha__rotulo {
+  font-family: var(--fonte-interface);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--cor-oliva);
+}
+
+.vizinha__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--cor-verde-profundo);
+}
+
+.categoria__aviso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 4rem 1rem;
+  text-align: center;
+  font-size: 1.15rem;
+}
+
+@media (max-width: 640px) {
+  .vizinhas {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .vizinha + .vizinha {
+    border-top: 1px solid var(--dourado-leve);
+  }
+}
+
+
+/* ---------- Acabamento de texto (páginas internas) ---------- */
+/* Equilibra as linhas dos títulos para não sobrar uma palavra sozinha */
+.item__titulo,
+.capitulo__titulo,
+.categoria__titulo,
+.sumario__nome,
+.vizinha__titulo {
+  text-wrap: balance;
+}
+
+.item__descricao,
+.capitulo__descricao,
+.categoria__descricao,
+.epigrafe p {
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .vizinha__rotulo {
+    font-size: .875rem;
+  }
+}
+
+
+/* ---------- LISTA DE PASSAGENS (categoria.html) ---------- */
+
+.leituras__titulo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--fonte-interface);
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--cor-oliva);
+}
+
+.leituras__titulo::before,
+.leituras__titulo::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--dourado-leve);
+}
+
+.leituras {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leituras__linha {
+  border-bottom: 1px solid var(--dourado-leve);
+  scroll-margin: 6rem;
+}
+
+.leituras__linha:first-child {
+  border-top: 1px solid var(--dourado-leve);
+}
+
+.leitura-item {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 88px;
+  padding: 1.15rem .75rem;
+  text-decoration: none;
+  transition: background-color var(--transicao);
+}
+
+.leitura-item:hover {
+  background: rgba(239, 232, 217, .6);
+}
+
+.leitura-item__numero {
+  align-self: start;
+  padding-top: .15rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--cor-dourado);
+}
+
+.leitura-item__referencia {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--cor-verde-profundo);
+}
+
+.leitura-item__trecho {
+  display: block;
+  margin-top: .3rem;
+  font-size: .98rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--cor-marrom);
+}
+
+.leitura-item__recente {
+  display: none;
+}
+
+/* Última passagem lida: destaque discreto */
+.leituras__linha--recente .leitura-item {
+  background: rgba(239, 232, 217, .75);
+  box-shadow: inset 3px 0 0 var(--cor-dourado);
+}
+
+.leituras__linha--recente .leitura-item__recente {
+  display: inline-block;
+  margin-top: .5rem;
+  font-family: var(--fonte-interface);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--cor-oliva);
+}
+
+@media (max-width: 640px) {
+  .leitura-item {
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: .75rem;
+    padding-inline: .35rem;
+  }
+
+  .leitura-item .seta {
+    display: none;
+  }
+
+  .leitura-item__referencia {
+    font-size: 1.3rem;
+  }
+}
+
+
+/* ---------- LEITURA DE UMA PASSAGEM (passagem.html) ---------- */
+
+.leitura {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 2.5rem) 0;
+}
+
+.folha {
+  padding:
+    calc(var(--moldura-recuo) + clamp(2.5rem, 6vw, 4rem))
+    calc(var(--moldura-recuo) + clamp(1.25rem, 6vw, 4.5rem))
+    calc(var(--moldura-recuo) + clamp(2rem, 5vw, 3rem));
+  background: rgba(255, 253, 248, .4);
+}
+
+/* Cabeçalho: ilustração, categoria, referência e tradução */
+.folha__cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  text-align: center;
+}
+
+.folha__ilustracao {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  aspect-ratio: 4 / 5;
+  margin-bottom: .5rem;
+  border-radius: 50%;
+  border: 1px solid var(--cor-dourado);
+  background: radial-gradient(circle at 50% 40%, #FFFDF8, var(--cor-creme));
+  box-shadow: inset 0 0 0 5px var(--cor-marfim), inset 0 0 0 6px var(--dourado-leve);
+}
+
+.folha__ilustracao img {
+  width: 70%;
+}
+
+.folha__rotulo {
+  font-family: var(--fonte-interface);
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cor-oliva);
+}
+
+.folha__referencia {
+  font-size: clamp(2.5rem, 6vw, 3.9rem);
+  text-wrap: balance;
+}
+
+.folha__traducao {
+  font-family: var(--fonte-interface);
+  font-size: .85rem;
+  letter-spacing: .12em;
+  color: var(--cor-dourado);
+}
+
+.folha__divisor {
+  margin-block: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* Texto bíblico: centralizado e em itálico, como uma citação */
+.folha__texto {
+  max-width: 32em;
+  margin: 0 auto;
+  font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+  font-style: italic;
+  line-height: 1.8;
+  text-align: center;
+  text-wrap: pretty;
+  color: var(--cor-verde-profundo);
+}
+
+.folha__texto p + p {
+  margin-top: 1em;
+}
+
+/* Significado: painel creme, mais objetivo */
+.folha__significado {
+  margin: clamp(2.25rem, 5vw, 3rem) calc(-1 * clamp(.5rem, 3vw, 2rem));
+  padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.5rem);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  background: rgba(239, 232, 217, .7);
+  border-top: 1px solid var(--dourado-suave);
+  border-bottom: 1px solid var(--dourado-suave);
+}
+
+.folha__significado p + p {
+  margin-top: .9em;
+}
+
+.folha__secao-titulo {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 500;
+}
+
+.folha__significado .folha__secao-titulo {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.folha__significado .folha__secao-titulo img {
+  width: 44px;
+}
+
+/* Reflexão: composição delicada, centrada entre ramos */
+.folha__reflexao {
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+
+.folha__reflexao-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.folha__reflexao-cabecalho img {
+  width: clamp(70px, 12vw, 110px);
+}
+
+.folha__reflexao .folha__secao-titulo {
+  font-style: italic;
+}
+
+.folha__reflexao p + p {
+  margin-top: 1.1em;
+}
+
+.folha__reflexao p:first-of-type {
+  font-size: 1.15em;
+  font-style: italic;
+  color: var(--cor-verde-profundo);
+}
+
+.folha__fim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.leitura .vizinhas {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+/* Variações por categoria: noite e manhã */
+[data-categoria="antes-de-dormir"] .folha__cabecalho,
+[data-categoria="ao-comecar-o-dia"] .folha__cabecalho {
+  margin: calc(-1 * clamp(1rem, 3vw, 2rem)) calc(-1 * clamp(.5rem, 3vw, 2rem)) 0;
+  padding: clamp(1.75rem, 4vw, 2.5rem) 1rem;
+  border-radius: 3px;
+}
+
+[data-categoria="antes-de-dormir"] .folha__cabecalho {
+  background:
+    radial-gradient(1.3px 1.3px at 12% 24%, rgba(227, 211, 174, .9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 30% 70%, rgba(227, 211, 174, .7) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 78% 20%, rgba(227, 211, 174, .8) 50%, transparent 52%),
+    radial-gradient(1px 1px at 90% 64%, rgba(227, 211, 174, .6) 50%, transparent 52%),
+    linear-gradient(160deg, #3F5242, #2C3A2F);
+}
+
+[data-categoria="antes-de-dormir"] .folha__referencia { color: var(--cor-marfim); }
+[data-categoria="antes-de-dormir"] .folha__rotulo { color: #D9D2BE; }
+[data-categoria="antes-de-dormir"] .folha__traducao { color: #E3D3AE; }
+
+[data-categoria="ao-comecar-o-dia"] .folha__cabecalho {
+  background: linear-gradient(180deg, #FCF8EE, #F1E7CF);
+  border: 1px solid var(--dourado-leve);
+}
+
+@media (max-width: 640px) {
+  .folha__reflexao {
+    font-size: 1.05rem;
+  }
+}
+
+
+/* ---------- OVELHINHAS RECEBENDO A VISITANTE (Capítulo I do jardim) ---------- */
+/* No computador, ficam ao lado do título do capítulo, sobre a relva;
+   no celular, descem para baixo da descrição, menores. */
+.acolhida {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 1000px;
+  margin: calc(-1 * clamp(5rem, 7.5vw, 6.25rem)) auto clamp(1.75rem, 4vw, 2.5rem);
+  padding: 0 clamp(.5rem, 3vw, 2rem) 10px;
+  pointer-events: none;
+}
+
+.acolhida__ovelha {
+  position: relative;
+  width: clamp(104px, 12vw, 150px);
+}
+
+.rodape__cena--simples {
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .acolhida {
+    justify-content: center;
+    gap: clamp(2.5rem, 12vw, 5rem);
+    max-width: 420px;
+    margin-top: calc(-1 * clamp(1rem, 3vw, 1.75rem));
+  }
+
+  .acolhida__ovelha {
+    width: clamp(74px, 20vw, 104px);
+  }
+}
+
+
+/* ---------- INTRODUÇÃO DA CATEGORIA ---------- */
+.categoria__introducao {
+  max-width: 54ch;
+  margin-top: .75rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.15rem);
+  line-height: 1.85;
+  color: var(--cor-marrom);
+  text-wrap: pretty;
+}
+
+.passagens .aviso-exemplo {
+  margin-bottom: 1.75rem;
+}

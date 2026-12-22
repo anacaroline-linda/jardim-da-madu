@@ -1,0 +1,141 @@
+/* ==========================================================
+   JARDIM DA MADU — BASE
+   Paleta, tipografia e textura usadas em todas as páginas.
+   Para mudar uma cor no site inteiro, altere-a só aqui.
+   ========================================================== */
+
+:root {
+  /* Paleta oficial */
+  --cor-marfim: #F7F3E9;          /* fundo principal */
+  --cor-creme: #EFE8D9;           /* superfícies secundárias */
+  --cor-oliva: #687454;           /* destaques */
+  --cor-salvia: #A6AD91;          /* elementos botânicos */
+  --cor-verde-profundo: #354638;  /* títulos e elementos importantes */
+  --cor-dourado: #B39A68;         /* ornamentos discretos */
+  --cor-marrom: #655747;          /* textos */
+
+  --dourado-suave: rgba(179, 154, 104, .5);
+  --dourado-leve: rgba(179, 154, 104, .25);
+
+  /* Tipografia */
+  --fonte-titulo: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --fonte-texto: "Lora", Georgia, serif;
+  --fonte-interface: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-assinatura: "Pinyon Script", "Cormorant Garamond", cursive;
+
+  /* Espaçamentos */
+  --espaco-1: .5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 2rem;
+  --espaco-5: 3rem;
+  --espaco-6: 4.5rem;
+
+  /* Interface */
+  --toque-minimo: 48px;   /* área mínima confortável para o dedo */
+  --transicao: 240ms ease;
+  --sombra-suave: 0 10px 24px -14px rgba(53, 70, 56, .45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--cor-marrom);
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  /* Papel artesanal: grão fino + trama de linho + leve envelhecimento nas bordas */
+  background-color: var(--cor-marfim);
+  background-image:
+    radial-gradient(ellipse at center, transparent 55%, rgba(179, 154, 104, .12) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .40 0 0 0 0 .34 0 0 0 0 .28 .13 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(101, 87, 71, .022) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(101, 87, 71, .018) 0 1px, transparent 1px 5px);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--cor-verde-profundo);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-dourado);
+  outline-offset: 4px;
+}
+
+/* Botão padrão do site (será usado nas próximas páginas) */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  min-height: var(--toque-minimo);
+  padding: .75rem 1.75rem;
+  font-family: var(--fonte-interface);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--cor-marfim);
+  background: var(--cor-verde-profundo);
+  border: 0;
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicao);
+}
+
+.botao:hover {
+  background: var(--cor-oliva);
+}
+
+/* Texto lido apenas por leitores de tela */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

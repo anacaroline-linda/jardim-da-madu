@@ -1,0 +1,56 @@
+/* ==========================================================
+   JARDIM DA MADU — ORNAMENTOS
+   Molduras, cantos, divisores e ramos reutilizáveis.
+   ========================================================== */
+
+/* Moldura dupla e fina, como a página de um livro */
+.moldura {
+  --moldura-recuo: clamp(10px, 2.2vw, 26px);
+  position: relative;
+}
+
+.moldura::before,
+.moldura::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.moldura::before {
+  inset: var(--moldura-recuo);
+  border: 1px solid var(--dourado-suave);
+}
+
+.moldura::after {
+  inset: calc(var(--moldura-recuo) + 6px);
+  border: 1px solid var(--dourado-leve);
+}
+
+/* Cantos ornamentais (uma única imagem, girada para cada canto) */
+.canto {
+  position: absolute;
+  z-index: 1;
+  width: clamp(70px, 9vw, 124px);
+  pointer-events: none;
+}
+
+.canto--sup-esq { top: calc(var(--moldura-recuo) - 6px); left: calc(var(--moldura-recuo) - 6px); }
+.canto--sup-dir { top: calc(var(--moldura-recuo) - 6px); right: calc(var(--moldura-recuo) - 6px); transform: scaleX(-1); }
+.canto--inf-esq { bottom: calc(var(--moldura-recuo) - 6px); left: calc(var(--moldura-recuo) - 6px); transform: scaleY(-1); }
+.canto--inf-dir { bottom: calc(var(--moldura-recuo) - 6px); right: calc(var(--moldura-recuo) - 6px); transform: scale(-1); }
+
+/* Divisor dourado com folhinhas */
+.divisor {
+  width: min(240px, 62%);
+  margin-inline: auto;
+}
+
+/* Ramo de oliveira */
+.ramo {
+  width: clamp(110px, 16vw, 230px);
+  flex-shrink: 0;
+}
+
+.ramo--espelhado {
+  transform: scaleX(-1);
+}

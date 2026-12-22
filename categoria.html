@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jardim da Madu</title>
+  <meta name="theme-color" content="#F7F3E9">
+  <link rel="icon" href="assets/ilustracoes/favicon.svg" type="image/svg+xml">
+
+  <!-- Fontes (guardadas no próprio projeto, na pasta fontes/) -->
+  <link rel="stylesheet" href="css/fontes.css">
+
+  <!-- Estilos do site -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/ornamentos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+
+  <!-- Animações (desligadas para quem pede "reduzir movimento") -->
+  <link rel="stylesheet" href="css/animacoes.css">
+  <script src="js/animacoes.js"></script>
+</head>
+<body>
+  <header class="topo topo--com-voltar">
+    <a class="botao-voltar topo__voltar" href="jardim.html" data-voltar-jardim>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Voltar ao jardim
+    </a>
+    <a class="topo__marca" href="jardim.html">
+      <img class="ramo--espelhado" src="assets/ilustracoes/ramo-oliveira.svg" alt="">
+      <span>Jardim <em>da</em> Madu</span>
+      <img src="assets/ilustracoes/ramo-oliveira.svg" alt="">
+    </a>
+  </header>
+
+  <main class="categoria" id="categoria"></main>
+
+  <footer class="rodape">
+    <div class="rodape__cena">
+      <img class="cena__relva" src="assets/ilustracoes/relva.svg" alt="">
+      <img class="rodape__ovelha" src="assets/ilustracoes/ovelhinha-preta.svg" alt="">
+      <a class="botao-voltar" href="jardim.html" data-voltar-jardim>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Voltar ao jardim
+      </a>
+      <img class="rodape__ovelha" src="assets/ilustracoes/ovelhinha-branca.svg" alt="">
+    </div>
+  </footer>
+
+  <script src="js/dados/categorias.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/categoria.js"></script>
+</body>
+</html>
