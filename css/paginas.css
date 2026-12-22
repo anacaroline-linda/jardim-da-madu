@@ -78,6 +78,7 @@
 .cena__ovelha {
   position: relative;
   z-index: 2;
+  pointer-events: none; /* não "rouba" o toque das pontas do botão ENTRAR */
   width: clamp(96px, 16vw, 214px);
 }
 
@@ -1169,10 +1170,6 @@
     grid-template-columns: 2.5rem 1fr auto;
     gap: .75rem;
     padding-inline: .35rem;
-  }
-
-  .leitura-item .seta {
-    display: none;
   }
 
   .leitura-item__referencia {
