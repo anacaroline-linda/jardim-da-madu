@@ -66,9 +66,11 @@ html {
   transition: background-color var(--transicao), border-color var(--transicao);
 }
 
-.botao-voltar:hover {
-  background: var(--cor-creme);
-  border-color: var(--cor-dourado);
+@media (hover: hover) {
+  .botao-voltar:hover {
+    background: var(--cor-creme);
+    border-color: var(--cor-dourado);
+  }
 }
 
 .botao-voltar svg {
@@ -110,9 +112,13 @@ html {
   transition: transform var(--transicao);
 }
 
-a:hover > .seta,
 a:focus-visible > .seta {
   transform: translateX(4px);
+}
+@media (hover: hover) {
+  a:hover > .seta {
+    transform: translateX(4px);
+  }
 }
 
 /* ---------- Rodapé com as ovelhinhas ---------- */

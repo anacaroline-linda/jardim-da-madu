@@ -130,19 +130,32 @@
   transition: background-color var(--transicao), box-shadow var(--transicao);
 }
 
-.portao:hover,
 .portao:focus-visible {
   transform: translateY(-4px);
   filter: drop-shadow(0 12px 14px rgba(53, 70, 56, .16));
 }
+@media (hover: hover) {
+  .portao:hover {
+    transform: translateY(-4px);
+    filter: drop-shadow(0 12px 14px rgba(53, 70, 56, .16));
+  }
+}
 
-.portao:hover .portao__placa,
 .portao:focus-visible .portao__placa {
   background: var(--cor-oliva);
   box-shadow:
     inset 0 0 0 4px var(--cor-oliva),
     inset 0 0 0 5px #E3D3AE,
     var(--sombra-suave);
+}
+@media (hover: hover) {
+  .portao:hover .portao__placa {
+    background: var(--cor-oliva);
+    box-shadow:
+      inset 0 0 0 4px var(--cor-oliva),
+      inset 0 0 0 5px #E3D3AE,
+      var(--sombra-suave);
+  }
 }
 
 .portao:focus-visible {
@@ -353,8 +366,10 @@
   transition: background-color var(--transicao);
 }
 
-.sumario__link:hover {
-  background: rgba(239, 232, 217, .7);
+@media (hover: hover) {
+  .sumario__link:hover {
+    background: rgba(239, 232, 217, .7);
+  }
 }
 
 .sumario__numero {
@@ -468,8 +483,10 @@
   transition: background-color var(--transicao);
 }
 
-.indice__item:hover {
-  background: rgba(239, 232, 217, .6);
+@media (hover: hover) {
+  .indice__item:hover {
+    background: rgba(239, 232, 217, .6);
+  }
 }
 
 .indice__icone {
@@ -522,10 +539,12 @@
   pointer-events: none;
 }
 
-.arco:hover {
-  transform: translateY(-4px);
-  border-color: var(--cor-dourado);
-  box-shadow: var(--sombra-suave);
+@media (hover: hover) {
+  .arco:hover {
+    transform: translateY(-4px);
+    border-color: var(--cor-dourado);
+    box-shadow: var(--sombra-suave);
+  }
 }
 
 .arco__imagem {
@@ -593,10 +612,15 @@
   width: 66%;
 }
 
-.flor:hover .flor__moldura,
 .flor:focus-visible .flor__moldura {
   transform: translateY(-4px);
   box-shadow: inset 0 0 0 6px var(--cor-marfim), inset 0 0 0 7px var(--dourado-suave), var(--sombra-suave);
+}
+@media (hover: hover) {
+  .flor:hover .flor__moldura {
+    transform: translateY(-4px);
+    box-shadow: inset 0 0 0 6px var(--cor-marfim), inset 0 0 0 7px var(--dourado-suave), var(--sombra-suave);
+  }
 }
 
 .flor .item__titulo {
@@ -641,9 +665,11 @@
   pointer-events: none;
 }
 
-.momento:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--sombra-suave);
+@media (hover: hover) {
+  .momento:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-suave);
+  }
 }
 
 .momento__imagem {
@@ -841,9 +867,11 @@
   border-bottom: 1px solid transparent;
 }
 
-.trilha a:hover {
-  color: var(--cor-verde-profundo);
-  border-bottom-color: var(--dourado-suave);
+@media (hover: hover) {
+  .trilha a:hover {
+    color: var(--cor-verde-profundo);
+    border-bottom-color: var(--dourado-suave);
+  }
 }
 
 .categoria__abertura {
@@ -958,8 +986,10 @@
   transition: background-color var(--transicao);
 }
 
-.vizinha:hover {
-  background: rgba(239, 232, 217, .6);
+@media (hover: hover) {
+  .vizinha:hover {
+    background: rgba(239, 232, 217, .6);
+  }
 }
 
 .vizinha--proxima {
@@ -1079,8 +1109,10 @@
   transition: background-color var(--transicao);
 }
 
-.leitura-item:hover {
-  background: rgba(239, 232, 217, .6);
+@media (hover: hover) {
+  .leitura-item:hover {
+    background: rgba(239, 232, 217, .6);
+  }
 }
 
 .leitura-item__numero {

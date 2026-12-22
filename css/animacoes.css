@@ -231,15 +231,19 @@
 
   /* ---------- 5. Destaques delicados nas categorias ---------- */
 
-  .anima .indice__item:hover .indice__icone img,
   .anima .indice__item:focus-visible .indice__icone img,
-  .anima .arco:hover .arco__imagem,
   .anima .arco:focus-visible .arco__imagem,
-  .anima .flor:hover .flor__moldura img,
   .anima .flor:focus-visible .flor__moldura img,
-  .anima .momento:hover .momento__imagem img,
   .anima .momento:focus-visible .momento__imagem img {
     animation: balancar 2.6s ease-in-out infinite;
+  }
+  @media (hover: hover) {
+    .anima .indice__item:hover .indice__icone img,
+    .anima .arco:hover .arco__imagem,
+    .anima .flor:hover .flor__moldura img,
+    .anima .momento:hover .momento__imagem img {
+      animation: balancar 2.6s ease-in-out infinite;
+    }
   }
   @keyframes balancar { 0%, 100% { rotate: 0deg; } 30% { rotate: 4deg; } 70% { rotate: -3deg; } }
 }
