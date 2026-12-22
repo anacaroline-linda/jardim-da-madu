@@ -793,6 +793,11 @@
     gap: 1.5rem .75rem;
   }
 
+  /* No celular, em duas colunas, os medalhões ficam alinhados */
+  .flores li:nth-child(even) {
+    margin-top: 0;
+  }
+
   .momentos {
     grid-template-columns: 1fr;
   }
